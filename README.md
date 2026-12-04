@@ -4,7 +4,7 @@
 
 > A curated list of papers on GUI / Computer-Use / Browser Agent security — organized by attack surface and defense layer, not by runtime environment.
 
-![Last Update](https://img.shields.io/badge/last%20update-2026.11-brightgreen) ![Papers](https://img.shields.io/badge/papers-200%2B-blue) ![Time Range](https://img.shields.io/badge/time-2024.01--2026.11-orange) [![Link Check](https://github.com/Yuxuan2003/Awesome-GUI-Agent-Security/actions/workflows/check.yml/badge.svg)](https://github.com/Yuxuan2003/Awesome-GUI-Agent-Security/actions/workflows/check.yml) ![Awesome](https://img.shields.io/badge/-awesome-ff69b4)
+![Last Update](https://img.shields.io/badge/last%20update-2026.12-brightgreen) ![Papers](https://img.shields.io/badge/papers-210%2B-blue) ![Time Range](https://img.shields.io/badge/time-2024.01--2026.12-orange) [![Link Check](https://github.com/Yuxuan2003/Awesome-GUI-Agent-Security/actions/workflows/check.yml/badge.svg)](https://github.com/Yuxuan2003/Awesome-GUI-Agent-Security/actions/workflows/check.yml) ![Awesome](https://img.shields.io/badge/-awesome-ff69b4)
 
 > This page is the **index** — one line per paper. Each section links to a page with a 3–5 sentence summary per paper.
 
@@ -26,14 +26,14 @@
   - [1.1 Indirect Prompt Injection](#11-indirect-prompt-injection) · 12
   - [1.2 Visual-Layer Attacks](#12-visual-layer-attacks) · 14
   - [1.3 Environmental Injection](#13-environmental-injection) · 13
-  - [1.4 Privilege Escalation & Permission Abuse](#14-privilege-escalation-permission-abuse) · 6
-  - [1.5 Data Exfiltration & Privacy](#15-data-exfiltration-privacy) · 8
+  - [1.4 Privilege Escalation & Permission Abuse](#14-privilege-escalation-permission-abuse) · 7
+  - [1.5 Data Exfiltration & Privacy](#15-data-exfiltration-privacy) · 9
   - [1.6 Backdoors & Poisoning](#16-backdoors-poisoning) · 8
   - [1.7 Unintended Harm from Benign Instructions](#17-unintended-harm-from-benign-instructions) · 13
 - [2 Defense Layers](#2-defense-layers)
   - [2.1 Input Filtering & Sanitization](#21-input-filtering-sanitization) · 17
   - [2.2 Pre-execution Risk Assessment](#22-pre-execution-risk-assessment) · 11
-  - [2.3 Runtime Interception & Access Control](#23-runtime-interception-access-control) · 21
+  - [2.3 Runtime Interception & Access Control](#23-runtime-interception-access-control) · 23
   - [2.4 Human-in-the-Loop & Confirmation](#24-human-in-the-loop-confirmation) · 6
   - [2.5 Post-hoc Recovery & Rollback](#25-post-hoc-recovery-rollback) · 6
   - [2.6 Formal Guarantees & Verification](#26-formal-guarantees-verification) · 12
@@ -123,6 +123,7 @@ Browse by environment: [Web](docs/by-env/web.md) ｜ [Mobile](docs/by-env/mobile
 
 *OS-level escalation, cross-app privilege abuse, permission-dialog manipulation, TOCTOU* · [Summaries →](docs/by-section/en/1-4-privilege-escalation-permission-abuse.md)
 
+- **[VAD-Bench](https://arxiv.org/abs/2611.38080)** — Visual Authority Drift: How GUI Choice Architecture Induces Authorization Failures in Agents · 2026-11 · 🧩
 - **[Authority Envelope](https://arxiv.org/abs/2610.15138)** — The Agent Clicks Approve: Injected Page Text Makes Browser Agents Authorize Access the Task Never Named · 2026-10 · 🌐
 - **[Allow to Achieve](https://arxiv.org/abs/2608.04755)** — "Allow" to Achieve, Over-Privileged Inadvertently: The Unintended Cost of Task-Completion-Driven Pop-up Decisions in Mobile GUI Agents · 2026-08 · 📱
 - **[AI Sees](https://arxiv.org/abs/2607.00333)** — (A)I Sees What You Don't: Exploiting New Attack Surfaces in Third-Party Mobile Agents · 2026-07 · 📱
@@ -134,6 +135,7 @@ Browse by environment: [Web](docs/by-env/web.md) ｜ [Mobile](docs/by-env/mobile
 
 *Credential theft, PII leakage, contextual-integrity violations, oversharing* · [Summaries →](docs/by-section/en/1-5-data-exfiltration-privacy.md)
 
+- **[MobiBound](https://arxiv.org/abs/2611.35481)** — Who Asked for My Data? Uncovering Cross-App Data Exfiltration through Mobile Agents · 2026-11 · 📱
 - **[GapLeak](https://arxiv.org/abs/2611.22223)** — When Privacy-Preserving LLM-based Web Agents Become a Privacy Risk · 2026-11 · 🌐
 - **[AgentTell](https://arxiv.org/abs/2609.32915)** — Behavioural Side-Channel Leakage in Browser-Use Agents · 2026-09 · 🌐
 - **[LoginTrap](https://arxiv.org/abs/2608.04741)** — Uncovering Task-Agnostic Phishing-Style Indirect Prompt Injection Attacks against LLM-based Web Agents · 2026-08 · 🌐
@@ -220,6 +222,8 @@ Browse by environment: [Web](docs/by-env/web.md) ｜ [Mobile](docs/by-env/mobile
 
 *Information-flow tracking, OS-level policy enforcement, sandboxing* · [Summaries →](docs/by-section/en/2-3-runtime-interception-access-control.md)
 
+- **[SparseGUI](https://arxiv.org/abs/2612.02762)** — Accelerating Long-Horizon GUI Agents with Learned Sparse Attention · 2026-12 · 🖥️
+- **[CommitJIT](https://arxiv.org/abs/2611.39728)** — Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents · 2026-11 · 🌐🧩
 - **[MATE](https://arxiv.org/abs/2611.25526)** — Mobile Agent Trustworthy Execution for Safe and Efficient Mobile Control · 2026-11 · 📱
 - **[SPIDES](https://arxiv.org/abs/2610.24277)** — Information-Flow Control for Browser Agents · 2026-10 · 🌐
 - **[From Observations to Authorized Actions: Measuring Source Information in Android Agents](https://arxiv.org/abs/2610.15502)** · 2026-10 · 📱

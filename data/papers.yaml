@@ -5144,3 +5144,124 @@ papers:
       决策点，再用代理模型过滤的进化循环迭代优化贴合上下文的载荷。配套基准含 12 个移动应用上的 83 个长程攻击
       实例，每个都标注了机密性、完整性或可用性（CIA）攻击目标。在三种代表性 agent 架构上，MobileProbe 的攻击
       成功率高于人工编写、零样本 LLM 以及迁移到移动端的已有自动化红队基线，可作为部署前的安全审计工具。
+  - id: "2611.35481"
+    title: "Who Asked for My Data? Uncovering Cross-App Data Exfiltration through Mobile Agents"
+    abbr: "MobiBound"
+    date: "2026-11"
+    venue: "arXiv"
+    section: "1.5"
+    env: [mobile]
+    summary: >-
+      Mobile agents interpret app interfaces, plan actions, and operate across apps on the user's
+      behalf, which lets a malicious app obtain data or capabilities it could never acquire alone:
+      by presenting extra data-acquisition steps as necessary for the user's task, it induces the
+      agent to act beyond the user's authorization even while platform isolation and permission
+      checks work exactly as designed. The authors identify three cross-app exfiltration patterns —
+      Agent-Mediated Data Reconstruction, Native-Channel Delivery, and Authority Acquisition — and
+      build MobiBound, an automated framework with 83 scenarios over 11 privacy data categories on
+      Android, iOS, and HarmonyOS. Exfiltration succeeds in 94.44% of cases overall, spanning every
+      data category, platform, LLM, and mobile agent tested; platform-native protections and
+      external defenses do not reliably prevent it, and the evaluated app scanners do not flag the
+      malicious apps at all.
+    summary_zh: >-
+      移动 agent 会理解应用界面、规划动作、跨应用替用户办事，这也让恶意应用能拿到它原本不可能独立获得的数据或
+      能力：只要把额外的数据获取步骤包装成完成用户任务所必需的一环，就能诱导 agent 越出用户授权范围行事 ——
+      而此时平台的隔离与权限检查都完全按设计正常工作。作者归纳出三种跨应用外泄模式：agent 代劳式数据重建、
+      走原生通道投递、以及权限获取；并实现自动化评测框架 MobiBound，在 Android、iOS、HarmonyOS 上覆盖 11 类
+      隐私数据、共 83 个场景。整体外泄成功率 94.44%，且在所有数据类别、平台、LLM 与移动 agent 上都成立；
+      平台自带防护与外部防御都无法可靠阻止，被测的应用扫描器则完全没有识别出这些恶意应用。
+
+  - id: "2611.38080"
+    title: "Visual Authority Drift: How GUI Choice Architecture Induces Authorization Failures in Agents"
+    abbr: "VAD-Bench"
+    date: "2026-11"
+    venue: "arXiv"
+    section: "1.4"
+    env: [cross]
+    summary: >-
+      Prior GUI-agent authority research focuses on attacks, while GUI choice architecture (GCA)
+      research studies deception susceptibility and task execution, leaving open whether GCA
+      undermines task-specific authorization. The authors show visual authority drift (VAD): GCA
+      makes an agent's authorization decisions deviate from the minimum permissions the user's task
+      actually requires, with no attacker present. VAD-Bench covers multiple authorization
+      scenarios, GCA mechanisms, and steering directions; across three GUI agents on
+      single-permission tasks, overreach-oriented cues keep task success at 98–100% while
+      least-privilege correctness collapses to 12–40%, whereas preselecting the minimum required
+      permission yields 96% correct authorization but only 64% task success. Their Mutual
+      Authorization Verification (MAV) restores 96–100% authorization correctness while holding
+      task success at 98–100%, showing that authorization risk extends beyond attacks to
+      interface design itself and must be evaluated jointly with task success.
+    summary_zh: >-
+      以往 GUI agent 的权限研究主要盯攻击，而 GUI 选择架构（GCA）研究关注的是欺骗易感性与任务执行，
+      「GCA 本身会不会瓦解任务特定的授权」一直没有答案。作者提出「视觉权威漂移」（VAD）：不需要任何攻击者，
+      界面选择架构就会让 agent 的授权决策偏离用户任务所需的最小权限。VAD-Bench 覆盖多种授权场景、GCA 机制
+      与引导方向；在三个 GUI agent、单权限任务上，偏向过度授权的界面线索能把任务成功率维持在 98–100%，
+      而最小权限选择的正确率却跌到 12–40%；反过来，预设最小必需权限能拿到 96% 的授权正确率，但任务成功率
+      只剩 64%。作者提出的「互授权验证」（MAV）在同一过度授权条件下把授权正确率拉回 96–100%，同时保持
+      98–100% 的任务成功率，说明授权风险不只来自攻击，也来自界面设计本身，评测必须同时看任务成功率与权限
+      正确性。
+
+  - id: "2611.39728"
+    title: "Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents"
+    abbr: "CommitJIT"
+    date: "2026-11"
+    venue: "arXiv"
+    section: "2.3"
+    env: [web, cross]
+    summary: >-
+      GUI agents fail silently on multi-step enterprise tasks — reporting completion when a form
+      was never submitted, a required tab was skipped, or a policy was violated — and a
+      vision-language critic before every step backfires, because per-step false positives compound
+      with task length and one screenshot cannot see off-screen tabs, closed folders, or writes no
+      view exposes. CommitJIT instead verifies only the few state-changing and policy boundaries at
+      runtime, combining deterministic before-commit checks, a write-ahead saga log, graded
+      post-write read-back, a calibrated local 4B visual verifier, and verified replay that repairs
+      across UI upgrades with zero raw field-value egress. It cuts Silent Error Rate from 95.5% to
+      27.3% on 3-app ST-WebAgentBench, 35.0% to 5.0% on OS-Harm, 31.3% to 0% on ERPBench, and 61.5%
+      to 1.9% on HealthAdminBench, without degrading task completion; on 60 real Docker upgrades it
+      survives 100% with zero egress at 0% SER, and where all arms can see page text it finishes
+      each episode exactly once at 100 vs. 280 model calls.
+    summary_zh: >-
+      GUI agent 在多步企业任务上会「静默失败」：表单根本没提交、该看的标签页漏了、或者违反了策略，却照样报告
+      完成。给每一步都配一个视觉语言评审反而更糟：单步误报会随任务变长而累积，而且一张截图看不到屏幕外的
+      标签页、关掉的文件夹、以及任何视图都不呈现的写入。CommitJIT 只校验少数几个「状态变更」与「策略」边界，
+      把提交前的确定性检查、预写 saga 日志、分级的写入后回读、经过校准的本地 4B 视觉校验器，以及能跨 UI
+      升级做修复的验证式重放组合起来，且原始字段值零外发。它把静默错误率在 3 应用 ST-WebAgentBench 上从
+      95.5% 降到 27.3%，OS-Harm 上从 35.0% 降到 5.0%，ERPBench 上从 31.3% 降到 0%，HealthAdminBench 上从
+      61.5% 降到 1.9%，且都不牺牲任务完成；在 60 次真实 Docker 升级中 100% 存活、零外发、静默错误率 0%；
+      在各方案都能看到页面文本的对照下，每个 episode 恰好完成一次，模型调用为 100 次对 280 次。
+
+  - id: "2612.02762"
+    title: "SparseGUI: Accelerating Long-Horizon GUI Agents with Learned Sparse Attention"
+    abbr: "SparseGUI"
+    date: "2026-12"
+    venue: "arXiv"
+    section: "2.3"
+    env: [desktop]
+    summary: >-
+      Long-horizon GUI agents need precise visual detail from screenshots observed many steps
+      earlier; keeping the full history preserves that evidence but inflates attention cost, while
+      truncating or downsampling it loses the evidence. SparseGUI keeps the full screenshot history
+      at original resolution and instead learns query-aware sparse attention: a lightweight indexer
+      distils a frozen agent's dense attention and selects context tokens per decoding query and
+      layer, and the authors build a long-range visual-dependency benchmark of 264 actions that
+      require evidence from distant screenshots. On that benchmark it reaches 48.9% strict accuracy,
+      matching full-history dense attention versus 9.8% for short history, with comparable accuracy
+      on general evaluation and comparable mean task scores on OSWorld-Verified; across five
+      100-step replays with EvoCUA-8B it delivers a 1.28x overall and 1.84x decoding model-time
+      speedup, and with KV offloading completes the replays at 24.3 GiB peak GPU memory versus
+      46.6 GiB for the dense baseline that runs out of memory. (Boundary entry: an efficiency
+      contribution rather than a security one, but it is the mechanism that makes full-history
+      perception affordable — the evidence long-horizon security monitoring depends on — so it is
+      filed under runtime interception rather than as a capability paper; drop it if this section
+      should stay strictly defense-only.)
+    summary_zh: >-
+      长程 GUI agent 往往需要很多步之前的截图里的精确视觉细节：保留完整历史能留住证据，但注意力开销会涨；
+      截断或降采样又会把证据丢掉。SparseGUI 保留原始分辨率的完整截图历史，改从注意力本身下手做查询感知的
+      稀疏化：用一个轻量索引器蒸馏冻结 agent 的稠密注意力，为每个解码查询和每一层挑选上下文 token；作者还
+      构建了含 264 个动作的远程视觉依赖基准，这些动作必须依赖很久之前的截图才能做对。在该基准上严格准确率
+      达 48.9%，与全历史稠密注意力持平，而短历史只有 9.8%；在通用评测与 OSWorld-Verified 上表现相当。
+      用 EvoCUA-8B 跑五次 100 步重放，整体模型时间加速 1.28 倍、解码加速 1.84 倍；配合 KV 卸载时峰值显存
+      24.3 GiB，而常驻显存的稠密基线需 46.6 GiB 且跑不完所有步。（边界条目：属效率贡献而非安全贡献，但正是
+      它让「保留全历史」在长程任务上变得可行 —— 而长程安全监控恰恰依赖这份证据 —— 故归入运行时拦截，而非
+      当作能力向论文；若该节坚持只收防御，可将其删除。）
