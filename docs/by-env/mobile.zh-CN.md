@@ -4,6 +4,12 @@
 
 > 本文件由 `scripts/build.py` 生成，请勿手工编辑。
 
+#### ConfAuto: Securing GUI Agent Interaction on Untrusted Mobile Hosts (ConfAuto) (2026-12)
+
+移动 GUI agent 自动化的是现成的应用，但被攻陷的宿主可以静默地窥探或篡改自动化所依赖的那次交互本身。 ConfAuto 在不改动应用的前提下保护完整的移动 GUI 交互，并允许用户在整个自动化过程中随时复核与纠正执行。 它的保护边界建立在 Arm CCA Realms 之上，由应用依赖关系与用户直接交互推导得出，覆盖整个 Android GUI 环境及其独占分配的设备；被分配的 GPU 负责驱动显示并加速受保护的端侧推理，同时应用在自动化期间仍可见 可交互。但在共享 PCIe 层级上，仅靠独占分配设备并不足够 —— 配置更新仍可能跨设备破坏隔离 —— 因此可信固件 会校验每次更新对其他设备的影响，并原子地提交被接受的更新；复杂的设备管理则留在不可信宿主中，以保持可信 计算基尽可能小。安全性分析论证了应用状态与 GUI 交互面对被攻陷宿主与恶意 Realm 时的机密性与完整性； QEMU 原型与树莓派 5 原型验证了设备隔离、对未修改应用的兼容性，以及温和的运行时开销。
+
+`环境: Mobile` ｜ [arXiv:2612.08779](https://arxiv.org/abs/2612.08779)
+
 #### Who Asked for My Data? Uncovering Cross-App Data Exfiltration through Mobile Agents (MobiBound) (2026-11)
 
 移动 agent 会理解应用界面、规划动作、跨应用替用户办事，这也让恶意应用能拿到它原本不可能独立获得的数据或 能力：只要把额外的数据获取步骤包装成完成用户任务所必需的一环，就能诱导 agent 越出用户授权范围行事 —— 而此时平台的隔离与权限检查都完全按设计正常工作。作者归纳出三种跨应用外泄模式：agent 代劳式数据重建、 走原生通道投递、以及权限获取；并实现自动化评测框架 MobiBound，在 Android、iOS、HarmonyOS 上覆盖 11 类 隐私数据、共 83 个场景。整体外泄成功率 94.44%，且在所有数据类别、平台、LLM 与移动 agent 上都成立； 平台自带防护与外部防御都无法可靠阻止，被测的应用扫描器则完全没有识别出这些恶意应用。
@@ -40,7 +46,7 @@
 
 `环境: Mobile` ｜ [arXiv:2610.23303](https://arxiv.org/abs/2610.23303)
 
-#### PrivacyGuard: Source-Linked Sanitization and Locally Resolvable PII References for Cloud GUI Agents (PrivacyGuard) (2026-10)
+#### PrivacyGuard: Device-Side PII Protection for Cloud-Based Mobile GUI Agents (PrivacyGuard) (2026-10)
 
 云端 GUI agent 会把指令和截图发给远程规划器，从而暴露个人身份信息（PII）。现有的占位符防御 只遮蔽检测到的片段、并复用完全相同的字符串，一旦 PII 以碎片化或变形的形式出现，仍可能泄露， 或者在多轮之间断开实体的连续性。PrivacyGuard 用两部分解决这个「私密引用」问题：一是与来源 绑定的净化（SAN），重建碎片化或重叠的证据并改写完整的来源范围；二是结构化的引用生命周期 （REF），把变形后的出现关联到会话实体，支持在本地解析引用，原始值不会回到上传路径。在五轮会话 中，相比最接近的已有全流程系统，它在全部四种读取器—语言组合下把可审计的来源值泄露降低 33.55%–82.60%；REF 把严格跨形式连续性从「精确值复用」下的 0.04 提升到 0.81。在需要引用的 Android 任务上，验证完成数从 8/30、7/30 提升到 17/30、20/30；在 AndroidLab 上，四个规划器 下它的任务成功率在各防护方案中均为最高或并列最高；在 PrivScreen 上，固定读取器的字段暴露降低 约 63%。
 

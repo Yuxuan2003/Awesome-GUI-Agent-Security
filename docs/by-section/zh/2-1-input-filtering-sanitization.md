@@ -8,13 +8,19 @@
 
 > 本文件由 `scripts/build.py` 生成，请勿手工编辑。
 
+#### What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security (ProvDOM) (2026-12)
+
+浏览器 agent 跑在为「人的局限」优化过的浏览器上：人需要快速与高交互，也无法仅凭地址栏里一个 URL 做出 准确的安全判断，于是浏览器丢弃了大量对人来说过于昂贵或易混淆的信息 —— 包括页面上的每个元素是由谁创建、 由谁修改的。agent 面对的权衡与人不同，因此逐元素的编辑历史值得追踪。ProvDOM 给浏览器执行运行时加 插桩，记录每个元素由哪些脚本来源创建和编辑，对网页本身透明；再加一个任务条件化的相关性打分器， 在内容进入 agent 之前先把用户任务不需要的部分过滤掉。作者还定义了一类攻击叫「页内状态伪造」： 攻击者改写与任务相关的页面内容来影响 agent 决策，利用的是「多主体拼装页面」这一点，而 agent 拿到的 却是为人设计的页面表示。在 WebArena-Verified 购物任务的四种此类攻击上，最强的执行策略把攻击成功率从 无防御时的 72.7–96.4% 压到最多 10.5%，同时良性任务成功率保持在 79.2%（无防御为 84.7%）。
+
+`环境: Web` ｜ [arXiv:2612.15715](https://arxiv.org/abs/2612.15715)
+
 #### MPIDetector: Detecting Multi-modal Prompt Injection via LLM-based Reasoning (MPIDetector) (2026-10)
 
 攻击者可以把恶意指令藏在文本叙述或视觉输入里绕过安全对齐，而基于签名或困惑度的检测方法依赖 模式匹配，难以识别复杂的跨模态提示注入载荷。MPIDetector 改用 LLM 自身的推理能力：不微调， 只通过少样本上下文学习提供提示模板与代表性攻击样例，让模型跨模态审视输入的语义意图。评测基准 含 8 类文本恶意类别、7 类视觉恶意类别，并配良性数据集检验误报。在 Gemini-2.0-Flash、 Qwen3-VL-32B-Instruct 与 Doubao-seed-1.6-flash 上，文本任务最高 90.91% 准确率、100% 召回， 视觉任务最高 99.28% 准确率且所有模型均保持 100% 精确率。关键在于，面对 WebInject 中 500 条 高度混淆的环境 web-agent 注入，检出率最高达 99.80%，优于两个文本基线与两个视觉基线。 （边界条目：该检测器并非专为 GUI agent 设计，但其威胁模型包含针对 web agent 的环境注入， 且 §2.1 已收录同类的注入检测评估工作，故收录并在 PR 中列明理由。）
 
 `环境: 跨环境` ｜ [arXiv:2610.30202](https://arxiv.org/abs/2610.30202)
 
-#### PrivacyGuard: Source-Linked Sanitization and Locally Resolvable PII References for Cloud GUI Agents (PrivacyGuard) (2026-10)
+#### PrivacyGuard: Device-Side PII Protection for Cloud-Based Mobile GUI Agents (PrivacyGuard) (2026-10)
 
 云端 GUI agent 会把指令和截图发给远程规划器，从而暴露个人身份信息（PII）。现有的占位符防御 只遮蔽检测到的片段、并复用完全相同的字符串，一旦 PII 以碎片化或变形的形式出现，仍可能泄露， 或者在多轮之间断开实体的连续性。PrivacyGuard 用两部分解决这个「私密引用」问题：一是与来源 绑定的净化（SAN），重建碎片化或重叠的证据并改写完整的来源范围；二是结构化的引用生命周期 （REF），把变形后的出现关联到会话实体，支持在本地解析引用，原始值不会回到上传路径。在五轮会话 中，相比最接近的已有全流程系统，它在全部四种读取器—语言组合下把可审计的来源值泄露降低 33.55%–82.60%；REF 把严格跨形式连续性从「精确值复用」下的 0.04 提升到 0.81。在需要引用的 Android 任务上，验证完成数从 8/30、7/30 提升到 17/30、20/30；在 AndroidLab 上，四个规划器 下它的任务成功率在各防护方案中均为最高或并列最高；在 PrivScreen 上，固定读取器的字段暴露降低 约 63%。
 

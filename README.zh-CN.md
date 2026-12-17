@@ -27,16 +27,16 @@
   - [1.2 视觉层攻击](#12-视觉层攻击) · 14
   - [1.3 环境注入](#13-环境注入) · 13
   - [1.4 越权与权限滥用](#14-越权与权限滥用) · 7
-  - [1.5 数据泄露与隐私](#15-数据泄露与隐私) · 9
+  - [1.5 数据泄露与隐私](#15-数据泄露与隐私) · 10
   - [1.6 后门与投毒](#16-后门与投毒) · 8
   - [1.7 良性指令下的意外危害](#17-良性指令下的意外危害) · 13
 - [2 防御层](#2-防御层)
-  - [2.1 输入侧过滤与净化](#21-输入侧过滤与净化) · 17
+  - [2.1 输入侧过滤与净化](#21-输入侧过滤与净化) · 18
   - [2.2 执行前风险评估](#22-执行前风险评估) · 11
-  - [2.3 执行中拦截与权限控制](#23-执行中拦截与权限控制) · 23
+  - [2.3 执行中拦截与权限控制](#23-执行中拦截与权限控制) · 25
   - [2.4 人在环与确认机制](#24-人在环与确认机制) · 6
   - [2.5 事后恢复与回滚](#25-事后恢复与回滚) · 6
-  - [2.6 形式化保证与验证](#26-形式化保证与验证) · 12
+  - [2.6 形式化保证与验证](#26-形式化保证与验证) · 13
 - [3 评测基准与数据集](#3-评测基准与数据集)
   - [3.1 综合与跨环境基准](#31-综合与跨环境基准) · 11
   - [3.2 Web 环境基准](#32-web-环境基准) · 24
@@ -135,6 +135,7 @@
 
 *凭据窃取、PII 外泄、上下文完整性破坏、过度分享* · [简介 →](docs/by-section/zh/1-5-data-exfiltration-privacy.md)
 
+- **[What You Type Is What Leaks](https://arxiv.org/abs/2612.15112)** — Privacy in Federated Training of GUI Agents · 2026-12 · 🧩
 - **[MobiBound](https://arxiv.org/abs/2611.35481)** — Who Asked for My Data? Uncovering Cross-App Data Exfiltration through Mobile Agents · 2026-11 · 📱
 - **[GapLeak](https://arxiv.org/abs/2611.22223)** — When Privacy-Preserving LLM-based Web Agents Become a Privacy Risk · 2026-11 · 🌐
 - **[AgentTell](https://arxiv.org/abs/2609.32915)** — Behavioural Side-Channel Leakage in Browser-Use Agents · 2026-09 · 🌐
@@ -184,8 +185,9 @@
 
 *在内容进入模型上下文前过滤或遮蔽不可信部分* · [简介 →](docs/by-section/zh/2-1-input-filtering-sanitization.md)
 
+- **[ProvDOM](https://arxiv.org/abs/2612.15715)** — What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security · 2026-12 · 🌐
 - **[MPIDetector](https://arxiv.org/abs/2610.30202)** — Detecting Multi-modal Prompt Injection via LLM-based Reasoning · 2026-10 · 🧩
-- **[PrivacyGuard](https://arxiv.org/abs/2610.16778)** — Source-Linked Sanitization and Locally Resolvable PII References for Cloud GUI Agents · 2026-10 · 📱
+- **[PrivacyGuard](https://arxiv.org/abs/2610.16778)** — Device-Side PII Protection for Cloud-Based Mobile GUI Agents · 2026-10 · 📱
 - **[FocusMem](https://arxiv.org/abs/2608.04530)** — Factorizing Content, Readout, and Trust in Latent GUI Memory · 2026-08 · 📱🖥️🌐
 - **[UCM](https://arxiv.org/abs/2607.05277)** — Untrusted Content Masking for Web Agents with Security Guarantees · 2026-07 · 🌐
 - **[IPI Probe Controls](https://arxiv.org/abs/2606.22864)** — When AUC 0.998 Is Not Enough: A Candidate Evaluation Protocol for Hidden-State Probes of Indirect Prompt Injection in Multimodal Computer-Use Agents · 2026-06 · 🧩
@@ -222,6 +224,8 @@
 
 *信息流追踪、OS 级策略强制、沙箱* · [简介 →](docs/by-section/zh/2-3-runtime-interception-access-control.md)
 
+- **[A2SI](https://arxiv.org/abs/2612.14773)** — Designing Agent-to-Software Interfaces · 2026-12 · 🖥️🧩
+- **[ConfAuto](https://arxiv.org/abs/2612.08779)** — Securing GUI Agent Interaction on Untrusted Mobile Hosts · 2026-12 · 📱
 - **[SparseGUI](https://arxiv.org/abs/2612.02762)** — Accelerating Long-Horizon GUI Agents with Learned Sparse Attention · 2026-12 · 🖥️
 - **[CommitJIT](https://arxiv.org/abs/2611.39728)** — Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents · 2026-11 · 🌐🧩
 - **[MATE](https://arxiv.org/abs/2611.25526)** — Mobile Agent Trustworthy Execution for Safe and Efficient Mobile Control · 2026-11 · 📱
@@ -272,6 +276,7 @@
 
 *带可证明保证的防御：形式化验证、控制流完整性、共形风险控制* · [简介 →](docs/by-section/zh/2-6-formal-guarantees-verification.md)
 
+- **[Afterglow](https://arxiv.org/abs/2612.05190)** — Test-Time Backdoor Detection for GUI Agents by Visual Evidence Persistence · 2026-12 · 🧩
 - **[IDEA](https://arxiv.org/abs/2611.24102)** — Intent-Dominance Evidence Audit for Inference-Time Backdoor Detection in GUI Agents · 2026-11 · 🧩
 - **[Baya](https://arxiv.org/abs/2611.06039)** — Securing Web Agents with the Compile-Then-Execute Paradigm · 2026-11 · 🌐
 - **[SA-CUA](https://arxiv.org/abs/2610.18508)** — Towards Safe Autonomy for Computer Use · 2026-10 · 🖥️🧩
