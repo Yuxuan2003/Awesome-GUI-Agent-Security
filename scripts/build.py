@@ -440,22 +440,30 @@ def main():
     if not args.check:
         # 先写小节页与环境页，README 的本地链接校验依赖它们存在
         secdir = DOCS / "by-section"
-        if secdir.exists():
-            shutil.rmtree(secdir)
+        # 不再 rmtree 整个目录：一次删 76 个文件会触发环境的批量删除保护（2026-12 踩过，
+        # 删到一半被打断，papers.yaml 等文件也被连带清掉）。改为原地覆写，最后只删
+        # 本次没有生成的陈旧文件（通常为 0）。
         for sub in ("en", "zh"):
             (secdir / sub).mkdir(parents=True, exist_ok=True)
         n = 0
+        expected = set()
         for sid, tz, te, dz, de, _st, is_leaf, _d in flatten(secs["sections"]):
             if not is_leaf or not by_sec.get(sid):
                 continue
             fname = sec_pages[(sid, "en")]
-            (secdir / "en" / fname).write_text(
+            p_en = secdir / "en" / fname
+            p_zh = secdir / "zh" / fname
+            expected |= {p_en, p_zh}
+            p_en.write_text(
                 build_section_page(by_sec[sid], sid, tz, te, dz, de, "en", secs, fname),
                 encoding="utf-8")
-            (secdir / "zh" / fname).write_text(
+            p_zh.write_text(
                 build_section_page(by_sec[sid], sid, tz, te, dz, de, "zh", secs, fname),
                 encoding="utf-8")
             n += 2
+        for old in secdir.rglob("*.md"):
+            if old not in expected:
+                old.unlink()
         print(f"✓ docs/by-section/（{n} 个文件）")
 
         envdir = DOCS / "by-env"
