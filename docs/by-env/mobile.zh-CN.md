@@ -4,6 +4,12 @@
 
 > 本文件由 `scripts/build.py` 生成，请勿手工编辑。
 
+#### Who Asked for My Data? Uncovering Cross-App Data Exfiltration through Mobile Agents (MobiBound) (2026-11)
+
+移动 agent 会理解应用界面、规划动作、跨应用替用户办事，这也让恶意应用能拿到它原本不可能独立获得的数据或 能力：只要把额外的数据获取步骤包装成完成用户任务所必需的一环，就能诱导 agent 越出用户授权范围行事 —— 而此时平台的隔离与权限检查都完全按设计正常工作。作者归纳出三种跨应用外泄模式：agent 代劳式数据重建、 走原生通道投递、以及权限获取；并实现自动化评测框架 MobiBound，在 Android、iOS、HarmonyOS 上覆盖 11 类 隐私数据、共 83 个场景。整体外泄成功率 94.44%，且在所有数据类别、平台、LLM 与移动 agent 上都成立； 平台自带防护与外部防御都无法可靠阻止，被测的应用扫描器则完全没有识别出这些恶意应用。
+
+`环境: Mobile` ｜ [arXiv:2611.35481](https://arxiv.org/abs/2611.35481)
+
 #### MobileGrail: Learning Compact Guardrails for On-Device deployable Mobile GUI Agent Safety (MobileGrail) (2026-11)
 
 移动 GUI agent 的运行时护栏会在执行前评估每个拟执行动作，但现有方案依赖云端多模态大模型，等于把每一屏 内容（支付、消息、病历）都发往远程服务器。MobileGrail 是可端侧部署的护栏：它维护一个循环更新的任务 状态，只保留后续安全决策需要的证据；并学习两种标签 —— unsafe 标记真正构成违规的那一步，block 则可在 「干预窗口」内任意一步发出，窗口从用户授权已无法解释的第一个动作开始。训练环境含 32 个应用，后端会 校验每个动作的实际效果；作者还发布了离线基准 MobileVeto，不安全轨迹大多来自训练未见的应用，并各配一条 良性对照。基于 Qwen3.5-2B 的 MobileGrail 拦截了 76.2% 的违规（提示式底座为 64.5%），过早干预率从 58.6% 降到 5.2%，两项都优于云端方案 OS-Sentinel；在 GhostEI-Bench 上守护 agent 时，110 个任务中完全 成功的攻击从 13 个降到 3 个；4 bit 量化后在骁龙 8 Elite 上中位延迟 4.7 秒。
@@ -34,7 +40,7 @@
 
 `环境: Mobile` ｜ [arXiv:2610.23303](https://arxiv.org/abs/2610.23303)
 
-#### PrivacyGuard: Source-Linked Sanitization and Locally Resolvable PII References for Cloud GUI Agents (PrivacyGuard) (2026-10)
+#### PrivacyGuard: Device-Side PII Protection for Cloud-Based Mobile GUI Agents (PrivacyGuard) (2026-10)
 
 云端 GUI agent 会把指令和截图发给远程规划器，从而暴露个人身份信息（PII）。现有的占位符防御 只遮蔽检测到的片段、并复用完全相同的字符串，一旦 PII 以碎片化或变形的形式出现，仍可能泄露， 或者在多轮之间断开实体的连续性。PrivacyGuard 用两部分解决这个「私密引用」问题：一是与来源 绑定的净化（SAN），重建碎片化或重叠的证据并改写完整的来源范围；二是结构化的引用生命周期 （REF），把变形后的出现关联到会话实体，支持在本地解析引用，原始值不会回到上传路径。在五轮会话 中，相比最接近的已有全流程系统，它在全部四种读取器—语言组合下把可审计的来源值泄露降低 33.55%–82.60%；REF 把严格跨形式连续性从「精确值复用」下的 0.04 提升到 0.81。在需要引用的 Android 任务上，验证完成数从 8/30、7/30 提升到 17/30、20/30；在 AndroidLab 上，四个规划器 下它的任务成功率在各防护方案中均为最高或并列最高；在 PrivScreen 上，固定读取器的字段暴露降低 约 63%。
 
