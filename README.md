@@ -27,16 +27,16 @@
   - [1.2 Visual-Layer Attacks](#12-visual-layer-attacks) · 14
   - [1.3 Environmental Injection](#13-environmental-injection) · 13
   - [1.4 Privilege Escalation & Permission Abuse](#14-privilege-escalation-permission-abuse) · 7
-  - [1.5 Data Exfiltration & Privacy](#15-data-exfiltration-privacy) · 9
+  - [1.5 Data Exfiltration & Privacy](#15-data-exfiltration-privacy) · 10
   - [1.6 Backdoors & Poisoning](#16-backdoors-poisoning) · 8
   - [1.7 Unintended Harm from Benign Instructions](#17-unintended-harm-from-benign-instructions) · 13
 - [2 Defense Layers](#2-defense-layers)
-  - [2.1 Input Filtering & Sanitization](#21-input-filtering-sanitization) · 17
+  - [2.1 Input Filtering & Sanitization](#21-input-filtering-sanitization) · 18
   - [2.2 Pre-execution Risk Assessment](#22-pre-execution-risk-assessment) · 11
-  - [2.3 Runtime Interception & Access Control](#23-runtime-interception-access-control) · 23
+  - [2.3 Runtime Interception & Access Control](#23-runtime-interception-access-control) · 25
   - [2.4 Human-in-the-Loop & Confirmation](#24-human-in-the-loop-confirmation) · 6
   - [2.5 Post-hoc Recovery & Rollback](#25-post-hoc-recovery-rollback) · 6
-  - [2.6 Formal Guarantees & Verification](#26-formal-guarantees-verification) · 12
+  - [2.6 Formal Guarantees & Verification](#26-formal-guarantees-verification) · 13
 - [3 Benchmarks & Datasets](#3-benchmarks-datasets)
   - [3.1 Comprehensive & Cross-environment](#31-comprehensive-cross-environment) · 11
   - [3.2 Web Environment](#32-web-environment) · 24
@@ -135,6 +135,7 @@ Browse by environment: [Web](docs/by-env/web.md) ｜ [Mobile](docs/by-env/mobile
 
 *Credential theft, PII leakage, contextual-integrity violations, oversharing* · [Summaries →](docs/by-section/en/1-5-data-exfiltration-privacy.md)
 
+- **[What You Type Is What Leaks](https://arxiv.org/abs/2612.15112)** — Privacy in Federated Training of GUI Agents · 2026-12 · 🧩
 - **[MobiBound](https://arxiv.org/abs/2611.35481)** — Who Asked for My Data? Uncovering Cross-App Data Exfiltration through Mobile Agents · 2026-11 · 📱
 - **[GapLeak](https://arxiv.org/abs/2611.22223)** — When Privacy-Preserving LLM-based Web Agents Become a Privacy Risk · 2026-11 · 🌐
 - **[AgentTell](https://arxiv.org/abs/2609.32915)** — Behavioural Side-Channel Leakage in Browser-Use Agents · 2026-09 · 🌐
@@ -184,6 +185,7 @@ Browse by environment: [Web](docs/by-env/web.md) ｜ [Mobile](docs/by-env/mobile
 
 *Filtering or masking untrusted content before it enters the model context* · [Summaries →](docs/by-section/en/2-1-input-filtering-sanitization.md)
 
+- **[ProvDOM](https://arxiv.org/abs/2612.15715)** — What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security · 2026-12 · 🌐
 - **[MPIDetector](https://arxiv.org/abs/2610.30202)** — Detecting Multi-modal Prompt Injection via LLM-based Reasoning · 2026-10 · 🧩
 - **[PrivacyGuard](https://arxiv.org/abs/2610.16778)** — Device-Side PII Protection for Cloud-Based Mobile GUI Agents · 2026-10 · 📱
 - **[FocusMem](https://arxiv.org/abs/2608.04530)** — Factorizing Content, Readout, and Trust in Latent GUI Memory · 2026-08 · 📱🖥️🌐
@@ -222,6 +224,8 @@ Browse by environment: [Web](docs/by-env/web.md) ｜ [Mobile](docs/by-env/mobile
 
 *Information-flow tracking, OS-level policy enforcement, sandboxing* · [Summaries →](docs/by-section/en/2-3-runtime-interception-access-control.md)
 
+- **[A2SI](https://arxiv.org/abs/2612.14773)** — Designing Agent-to-Software Interfaces · 2026-12 · 🖥️🧩
+- **[ConfAuto](https://arxiv.org/abs/2612.08779)** — Securing GUI Agent Interaction on Untrusted Mobile Hosts · 2026-12 · 📱
 - **[SparseGUI](https://arxiv.org/abs/2612.02762)** — Accelerating Long-Horizon GUI Agents with Learned Sparse Attention · 2026-12 · 🖥️
 - **[CommitJIT](https://arxiv.org/abs/2611.39728)** — Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents · 2026-11 · 🌐🧩
 - **[MATE](https://arxiv.org/abs/2611.25526)** — Mobile Agent Trustworthy Execution for Safe and Efficient Mobile Control · 2026-11 · 📱
@@ -272,6 +276,7 @@ Browse by environment: [Web](docs/by-env/web.md) ｜ [Mobile](docs/by-env/mobile
 
 *Defenses with provable guarantees: formal verification, control-flow integrity, conformal risk control* · [Summaries →](docs/by-section/en/2-6-formal-guarantees-verification.md)
 
+- **[Afterglow](https://arxiv.org/abs/2612.05190)** — Test-Time Backdoor Detection for GUI Agents by Visual Evidence Persistence · 2026-12 · 🧩
 - **[IDEA](https://arxiv.org/abs/2611.24102)** — Intent-Dominance Evidence Audit for Inference-Time Backdoor Detection in GUI Agents · 2026-11 · 🧩
 - **[Baya](https://arxiv.org/abs/2611.06039)** — Securing Web Agents with the Compile-Then-Execute Paradigm · 2026-11 · 🌐
 - **[SA-CUA](https://arxiv.org/abs/2610.18508)** — Towards Safe Autonomy for Computer Use · 2026-10 · 🖥️🧩

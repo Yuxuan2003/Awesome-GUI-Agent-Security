@@ -5265,3 +5265,171 @@ papers:
       24.3 GiB，而常驻显存的稠密基线需 46.6 GiB 且跑不完所有步。（边界条目：属效率贡献而非安全贡献，但正是
       它让「保留全历史」在长程任务上变得可行 —— 而长程安全监控恰恰依赖这份证据 —— 故归入运行时拦截，而非
       当作能力向论文；若该节坚持只收防御，可将其删除。）
+  - id: "2612.15112"
+    title: "What You Type Is What Leaks: Privacy in Federated Training of GUI Agents"
+    abbr: "What You Type Is What Leaks"
+    date: "2026-12"
+    venue: "arXiv"
+    section: "1.5"
+    env: [cross]
+    summary: >-
+      Federated learning is proposed for training GUI agents precisely so that users' screens and
+      keystrokes never leave their devices, but the authors ask what the shared model and the
+      server can still read. Across a three-platform federated split with 9 to 99 clients, two
+      vision-language backbones, and the logs of 83 real users, GUI agents turn out to memorise what
+      users type rather than what they see: a typed secret ranks first among 101 candidates in its
+      owner's model in 54 of 54 cases, while the same secret copied from the task, shown on screen,
+      or left in the action history is indistinguishable from one never trained on. A property of
+      gradient training explains it — the push a token receives vanishes as the model learns to
+      predict it, so only output it cannot predict from its input gets memorised. Federated
+      averaging dilutes this for users of the global model but not for the server, which sees each
+      client's update and can read inputs from single-row gradients or a replay of the round.
+      Because the at-risk tokens are those a public model finds unlikely, a client can identify them
+      before training: leaving them out of the loss removed all 17 planted secrets from the global
+      model's top five, at no step-success cost beyond retraining noise, whereas dropping all typed
+      text costs 15 points on typing steps and record-level DP-SGD at epsilon=8 costs 13 points.
+    summary_zh: >-
+      联邦学习被用来训练 GUI agent，正是为了不让用户的屏幕与按键离开设备；但作者追问：共享出来的模型和服务端
+      仍然能读到什么。在三平台联邦划分、9 到 99 个客户端、两个视觉语言底座以及 83 位真实用户的日志上，
+      结果是 GUI agent 记住的是用户「输入」的内容而不是「看到」的内容：在用户自己的模型里，一条输入的机密
+      在 101 个候选中 54 次全部排第一；而同样的机密若只是从任务里抄来、显示在屏幕上、或留在动作历史里，
+      则与从未训练过的无从区分。梯度训练的一个性质解释了这一点：一个 token 得到的推力会随模型学会预测它而
+      消失，因此只有模型无法从输入预测出来的输出才会被记住。联邦平均会稀释全局模型用户侧的这份记忆，
+      但对服务端无效 —— 服务端能看到每个客户端的更新，从单行梯度或一轮重放中就能读出输入。由于有风险的
+      token 恰恰是公开模型觉得「不太可能」的那些，客户端可以在训练前先找出它们：在三平台划分上，把这些 token
+      从损失里剔除，就让植入 17 次的机密全部从全局模型的前五名中消失，而代价不超过重训噪声；相比之下，
+      丢弃全部输入文本会在打字步骤上损失 15 个点，记录级 DP-SGD（epsilon=8）在单个客户端上损失 13 个点。
+
+  - id: "2612.15715"
+    title: "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security"
+    abbr: "ProvDOM"
+    date: "2026-12"
+    venue: "arXiv"
+    section: "2.1"
+    env: [web]
+    summary: >-
+      Browser agents run on browsers optimised around human limitations: humans need speed and
+      interactivity and cannot judge security from a single address-bar URL, so browsers discard
+      information that is too costly or confusing for people — including which actors created or
+      edited which page elements. Those trade-offs differ for agents, making per-element edit history
+      worth tracking. ProvDOM instruments the browser execution runtime to record which script
+      origins created and edited each element, transparently to the webpage, and adds a
+      task-conditioned relevance scorer that filters out content the user's task does not need
+      before it reaches the agent. The authors also define In-Page State Forgery, where an attacker
+      rewrites task-relevant page content to steer the agent, exploiting multi-principal composition
+      against agents fed a representation built for humans. Across four such attacks on
+      WebArena-Verified shopping tasks, the strongest enforcement policy cuts attack success from
+      72.7–96.4% undefended to at most 10.5%, while benign task success stays at 79.2% versus 84.7%
+      without the defense.
+    summary_zh: >-
+      浏览器 agent 跑在为「人的局限」优化过的浏览器上：人需要快速与高交互，也无法仅凭地址栏里一个 URL 做出
+      准确的安全判断，于是浏览器丢弃了大量对人来说过于昂贵或易混淆的信息 —— 包括页面上的每个元素是由谁创建、
+      由谁修改的。agent 面对的权衡与人不同，因此逐元素的编辑历史值得追踪。ProvDOM 给浏览器执行运行时加
+      插桩，记录每个元素由哪些脚本来源创建和编辑，对网页本身透明；再加一个任务条件化的相关性打分器，
+      在内容进入 agent 之前先把用户任务不需要的部分过滤掉。作者还定义了一类攻击叫「页内状态伪造」：
+      攻击者改写与任务相关的页面内容来影响 agent 决策，利用的是「多主体拼装页面」这一点，而 agent 拿到的
+      却是为人设计的页面表示。在 WebArena-Verified 购物任务的四种此类攻击上，最强的执行策略把攻击成功率从
+      无防御时的 72.7–96.4% 压到最多 10.5%，同时良性任务成功率保持在 79.2%（无防御为 84.7%）。
+
+  - id: "2612.08779"
+    title: "ConfAuto: Securing GUI Agent Interaction on Untrusted Mobile Hosts"
+    abbr: "ConfAuto"
+    date: "2026-12"
+    venue: "arXiv"
+    section: "2.3"
+    env: [mobile]
+    summary: >-
+      Mobile GUI agents automate existing apps, but a compromised host can silently inspect or
+      manipulate the very interaction that automation depends on. ConfAuto protects full mobile GUI
+      interaction with unmodified applications while letting users review and correct execution as it
+      runs. Its protection boundary builds on Arm CCA Realms and is derived from application
+      dependencies and direct user interaction, covering the whole Android GUI environment and the
+      devices exclusively assigned to it; the assigned GPU drives the display and accelerates
+      protected on-device inference while apps stay visible and interactive. Exclusive device
+      assignment alone is not enough on a shared PCIe hierarchy, where configuration updates can
+      still break isolation across devices, so trusted firmware validates how each update affects
+      other devices and commits accepted updates atomically, leaving complex device management in
+      the untrusted host to keep the trusted computing base small. Security analysis establishes
+      confidentiality and integrity of application state and GUI interaction against a compromised
+      host and malicious Realms, and a QEMU prototype plus a Raspberry Pi 5 prototype confirm device
+      isolation, compatibility with unmodified apps, and modest runtime overhead.
+    summary_zh: >-
+      移动 GUI agent 自动化的是现成的应用，但被攻陷的宿主可以静默地窥探或篡改自动化所依赖的那次交互本身。
+      ConfAuto 在不改动应用的前提下保护完整的移动 GUI 交互，并允许用户在整个自动化过程中随时复核与纠正执行。
+      它的保护边界建立在 Arm CCA Realms 之上，由应用依赖关系与用户直接交互推导得出，覆盖整个 Android GUI
+      环境及其独占分配的设备；被分配的 GPU 负责驱动显示并加速受保护的端侧推理，同时应用在自动化期间仍可见
+      可交互。但在共享 PCIe 层级上，仅靠独占分配设备并不足够 —— 配置更新仍可能跨设备破坏隔离 —— 因此可信固件
+      会校验每次更新对其他设备的影响，并原子地提交被接受的更新；复杂的设备管理则留在不可信宿主中，以保持可信
+      计算基尽可能小。安全性分析论证了应用状态与 GUI 交互面对被攻陷宿主与恶意 Realm 时的机密性与完整性；
+      QEMU 原型与树莓派 5 原型验证了设备隔离、对未修改应用的兼容性，以及温和的运行时开销。
+
+  - id: "2612.05190"
+    title: "Test-Time Backdoor Detection for GUI Agents by Visual Evidence Persistence"
+    abbr: "Afterglow"
+    date: "2026-12"
+    venue: "arXiv"
+    section: "2.6"
+    env: [cross]
+    summary: >-
+      GUI agents act directly on users' devices, so backdoors that fire on visual triggers are
+      especially harmful; conventional defenses need costly post-training that can degrade the
+      agent, while existing test-time detectors struggle on GUI screens because clean and triggered
+      steps look alike under perturbation and show similarly concentrated attention. The authors find
+      the real difference is dependence on visual information: a backdoored agent acts on a mere
+      glimpse of the screen, so evidence for a triggered action survives strong suppression of
+      screenshot attention, whereas evidence for a legitimate action fades. They quantify this as
+      visual evidence persistence (VEP), the expected log-likelihood gain of an action under
+      suppressed visual attention relative to a screenshot-free baseline, and build Afterglow, a
+      test-time detector that needs neither retraining nor poisoned data: it computes VEP for the
+      predicted action type and click across several suppression factors, then uses a small set of
+      unlabeled clean steps to bound the reference likelihood, standardise scores, and calibrate a
+      threshold, flagging abnormally high-VEP steps for user review before execution. Experiments
+      across multiple GUI benchmarks, backdoor attacks, and model architectures and sizes show it
+      detects triggered steps more reliably than existing detectors.
+    summary_zh: >-
+      GUI agent 直接在用户设备上操作，因此靠视觉触发器激活的后门危害尤其大；传统防御依赖代价高昂、还可能
+      损害 agent 性能的训后处理，而现有测试时检测器在 GUI 屏幕上表现不佳 —— 干净步骤与被触发步骤在扰动下输出
+      同样稳定，注意力也同样集中。作者发现真正的差别在于对视觉信息的依赖程度：被植入后门的 agent 只凭屏幕的
+      一瞥就行动，因此即使大幅抑制对截图的注意力，被触发动作的证据依然留存，而合法动作的证据会消退。
+      他们把这一点量化为「视觉证据持久性」（VEP）：在抑制视觉注意力下，一个动作相对于无截图基线的期望
+      对数似然增益；并据此提出 Afterglow —— 一个既不需要重训也不需要投毒数据的测试时检测器：它在若干抑制
+      强度下计算预测动作类型与点击位置的 VEP，再用少量无标注的干净步骤界定参考似然、标准化分数并校准阈值，
+      把 VEP 异常高的步骤在执行前标记给用户复核。在多个 GUI 基准、多种后门攻击、不同模型架构与规模上的实验
+      表明，它比现有检测器更可靠地检出被触发的步骤。
+
+  - id: "2612.14773"
+    title: "A2SI: Designing Agent-to-Software Interfaces"
+    abbr: "A2SI"
+    date: "2026-12"
+    venue: "arXiv"
+    section: "2.3"
+    env: [desktop, cross]
+    summary: >-
+      Tool protocols standardise invocation syntax, but safe execution needs application semantics
+      that ordinary replies lack — whether a timed-out write is still in flight, whether an
+      operation breaches a risk tier, whether it misses unsaved desktop edits and selections. Only
+      the application can define authoritative commit evidence, canonical resource identity, and
+      live-session semantics, while a shared runtime preserves intent identity and enforces
+      admission across turns. A2SI is deployed across six applications without upstream edits: each
+      Provider supplies typed operations, canonical targets with attributed readback, risk tiers,
+      and live-session bindings, and a unified Contract Runtime enforces a SQLite WAL ledger, tiered
+      TaskGrant, and Projection Handles. On TheAgentCompany, bare A2SI outperforms raw scripting
+      while showing no significant gap versus LibreOffice GUI agents, and under faults the WAL
+      trials show 0 duplicates across 465 trials; TaskGrant cuts a 7x amplification to 0 of 19
+      service compromises, staged discovery cuts unauthorized calls 3.2x, Projection Handles cut
+      visible bytes by 98.0%, and live bindings double active-selection retention to 14 of 15
+      versus 7 of 15 for raw and GUI baselines. The full runtime's loss concentrates in 7 denied
+      tasks. (Boundary entry: the security contribution is the interface contract and admission
+      control rather than a detector, so it is filed under runtime interception and access
+      control.)
+    summary_zh: >-
+      工具协议只规范了调用语法，但安全执行还需要普通返回值里没有的应用语义 —— 一次超时的写入是否仍在进行、
+      某操作是否越过风险等级、是否漏掉了未保存的桌面编辑与选区。只有应用自身能定义权威的提交证据、规范的资源
+      标识与会话语义，而共享运行时负责跨轮次保持意图标识并强制准入。A2SI 在不做上游改动的情况下部署于六个
+      应用：每个 Provider 提供类型化操作、带归属回读的规范目标、风险等级与会话绑定；统一的契约运行时
+      （A2SI_UNIFIED）强制执行 SQLite WAL 账本、分级 TaskGrant 与 Projection Handles。在 TheAgentCompany
+      上，裸 A2SI 优于原始脚本，与 LibreOffice GUI agent 相比无显著差距；故障注入下 465 次 WAL 试验零重复；
+      TaskGrant 把 7 倍放大降到 19 次服务攻陷中的 0 次，分阶段发现把未授权调用减少 3.2 倍，Projection Handles
+      把可见字节数压掉 98.0%，会话绑定把活动选区保留率从原始与 GUI 基线的 15 分之 7 提到 15 分之 14。
+      完整运行时的损失集中在 7 个被拒绝的任务上。（边界条目：其安全贡献在于接口契约与准入控制，而非检测器，
+      故归入运行时拦截与权限控制。）

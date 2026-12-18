@@ -31,6 +31,7 @@ docs/by-env/*.md     按环境分组（中英各 4 个）
 
 | 窗口 | 召回 | 收录 | 剔除 |
 |---|---|---|---|
+| 2026.12.03–12.14 | 8 | 5 | 3（用 agent 做安全 2 / 通用 LLM 安全 1：sandbagging） |
 | 2026.11.26–12.02 | 5 | 4 | 1（非 GUI 交互形态 1：commerce 协议设计，agent 只读结构化清单） |
 | 2026.11.11–11.25 | 12 | 8 | 4（纯能力向 1 / 用 agent 对抗 bot 检测 1 / 通用 VLM 攻击 1 / 非 GUI 交互形态 1） |
 | 2026.11.01–11.10 | 5 | 3 | 2（纯能力向 1 / 通用 LLM-检索 agent 1：browser 仅为迁移验证） |
@@ -314,6 +315,17 @@ Python `urllib` 得 406，连续重试 5 次全是 406，换 curl 立刻成功�
 
 **教训：`build.py --check` 打印的篇数必须每次都看。** 它是唯一能发现这类
 「数据被吞掉但格式合法」问题的信号。
+
+### ⚠️ build.py 不再 rmtree docs/by-section（2026-12 事故）
+
+`build.py` 原先每次生成前都 `shutil.rmtree(docs/by-section)`，一次删 76 个文件。
+2026-12-16 这次运行触发了环境层的批量删除保护，删除做到一半被打断，`data/papers.yaml`、
+`README.zh-CN.md`、`docs/MAINTENANCE.md` 等也被连带清掉，工作区只剩半套文档。
+恢复方式：`git checkout -- .` 回到上一提交，再用 `/tmp/batch_*.yaml` 重新 `merge.py`。
+
+已改成**原地覆写**：先写本次生成的所有文件，最后只删「本次没有生成的陈旧 md」（通常为 0 个）。
+这样一次最多删 0–2 个文件，不会再触发保护。若以后发现 build 中途被打断、文件缺失，
+先 `git status` 看一眼，再 `git checkout -- .` 回滚重来，不要手工补文件。
 
 ### ⚠️ CI 上 Link Check 失败，先看是不是 406
 
