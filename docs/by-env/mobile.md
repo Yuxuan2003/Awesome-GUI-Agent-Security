@@ -40,7 +40,7 @@ Growing autonomy in MLLM mobile agents broadens the attack surface and amplifies
 
 `Env: Mobile` ｜ [arXiv:2610.23303](https://arxiv.org/abs/2610.23303)
 
-#### PrivacyGuard: Source-Linked Sanitization and Locally Resolvable PII References for Cloud GUI Agents (PrivacyGuard) (2026-10)
+#### PrivacyGuard: Device-Side PII Protection for Cloud-Based Mobile GUI Agents (PrivacyGuard) (2026-10)
 
 Cloud GUI agents send instructions and screenshots to remote planners, exposing personally identifiable information. Existing placeholder defenses mask detected spans and reuse exact strings, so fragmented or changed forms can still expose PII or break entity continuity across turns. PrivacyGuard addresses this private-reference problem with source-linked sanitization (SAN), which reconstructs fragmented or overlapping evidence and rewrites the complete source extent, and a structured reference lifecycle (REF), which links changed appearances to session entities and supports locally resolvable references without returning raw values to the upload path. In five-turn sessions, it reduces audited source-value leakage by 33.55%-82.60% relative to the closest prior full-pipeline system across all four reader-language combinations, and REF raises strict cross-form continuity from 0.04 under exact-value reuse to 0.81. On reference-required Android tasks, verified completion rises from 8/30 and 7/30 to 17/30 and 20/30; on AndroidLab it achieves the highest or tied-highest task success among protection pipelines for all four planners, and on PrivScreen it cuts fixed-reader field exposure by about 63%.
 

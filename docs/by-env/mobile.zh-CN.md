@@ -40,7 +40,7 @@
 
 `环境: Mobile` ｜ [arXiv:2610.23303](https://arxiv.org/abs/2610.23303)
 
-#### PrivacyGuard: Source-Linked Sanitization and Locally Resolvable PII References for Cloud GUI Agents (PrivacyGuard) (2026-10)
+#### PrivacyGuard: Device-Side PII Protection for Cloud-Based Mobile GUI Agents (PrivacyGuard) (2026-10)
 
 云端 GUI agent 会把指令和截图发给远程规划器，从而暴露个人身份信息（PII）。现有的占位符防御 只遮蔽检测到的片段、并复用完全相同的字符串，一旦 PII 以碎片化或变形的形式出现，仍可能泄露， 或者在多轮之间断开实体的连续性。PrivacyGuard 用两部分解决这个「私密引用」问题：一是与来源 绑定的净化（SAN），重建碎片化或重叠的证据并改写完整的来源范围；二是结构化的引用生命周期 （REF），把变形后的出现关联到会话实体，支持在本地解析引用，原始值不会回到上传路径。在五轮会话 中，相比最接近的已有全流程系统，它在全部四种读取器—语言组合下把可审计的来源值泄露降低 33.55%–82.60%；REF 把严格跨形式连续性从「精确值复用」下的 0.04 提升到 0.81。在需要引用的 Android 任务上，验证完成数从 8/30、7/30 提升到 17/30、20/30；在 AndroidLab 上，四个规划器 下它的任务成功率在各防护方案中均为最高或并列最高；在 PrivScreen 上，固定读取器的字段暴露降低 约 63%。
 

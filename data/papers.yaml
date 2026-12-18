@@ -4563,7 +4563,7 @@ papers:
       与执行时实际使用的对象保持绑定。
 
   - id: "2610.16778"
-    title: "PrivacyGuard: Source-Linked Sanitization and Locally Resolvable PII References for Cloud GUI Agents"
+    title: "PrivacyGuard: Device-Side PII Protection for Cloud-Based Mobile GUI Agents"
     abbr: "PrivacyGuard"
     date: "2026-10"
     venue: "arXiv"
